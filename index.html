@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für meinen Stern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nacht: #0b1026;
+    --nacht-2: #151b3d;
+    --gold: #f3c969;
+    --gold-weich: #f8e3ad;
+    --text: #e9e6f5;
+    --text-leise: #a9a6c4;
+    --karte: rgba(255, 255, 255, 0.06);
+    --rand: rgba(243, 201, 105, 0.25);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--text);
+    background: radial-gradient(ellipse at top, var(--nacht-2), var(--nacht) 70%) fixed;
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  #himmel { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  main { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* ---------- Kopf ---------- */
+  header { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .stern-gross { font-size: 56px; color: var(--gold); text-shadow: 0 0 30px rgba(243,201,105,.7); animation: puls 3s ease-in-out infinite; }
+  h1 { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: clamp(2.6rem, 8vw, 4.4rem); margin-top: 12px; color: var(--gold-weich); }
+  .untertitel { color: var(--text-leise); font-size: 1.1rem; margin-top: 8px; }
+  .runter { margin-top: 60px; color: var(--text-leise); font-size: .9rem; text-decoration: none; animation: schweben 2.4s ease-in-out infinite; }
+  @keyframes puls { 0%,100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.08); opacity: 1; } }
+  @keyframes schweben { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+  h2 { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 2.2rem; text-align: center; color: var(--gold-weich); margin: 40px 0 36px; }
+
+  /* ---------- Zeitleiste ---------- */
+  .zeitleiste { position: relative; padding-left: 34px; }
+  .zeitleiste::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--gold), transparent); opacity: .5; }
+  .moment { position: relative; margin-bottom: 44px; opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .moment.sichtbar { opacity: 1; transform: none; }
+  .moment::before { content: "★"; position: absolute; left: -34px; top: 0; width: 20px; text-align: center; color: var(--gold); text-shadow: 0 0 12px rgba(243,201,105,.8); }
+  .datum { color: var(--gold); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+  .moment h3 { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 600; margin: 2px 0 12px; }
+  .karte { background: var(--karte); border: 1px solid var(--rand); border-radius: 16px; overflow: hidden; backdrop-filter: blur(4px); }
+  .karte img { display: block; width: 100%; max-height: 420px; object-fit: cover; }
+  .platzhalter { height: 200px; display: flex; align-items: center; justify-content: center; color: var(--text-leise); font-size: .9rem;
+    background: repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 12px, rgba(255,255,255,.06) 12px 24px); }
+  .karte p { padding: 16px 18px 18px; }
+
+  /* ---------- Gründe ---------- */
+  .gruende { text-align: center; margin-top: 30px; }
+  .grund-box { min-height: 130px; display: flex; align-items: center; justify-content: center; padding: 24px; margin: 0 auto 28px; max-width: 560px;
+    font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.6rem; line-height: 1.4; color: var(--gold-weich); transition: opacity .4s ease; }
+  .knopf { font: inherit; font-weight: 600; font-size: 1.05rem; color: var(--nacht); background: var(--gold); border: none; border-radius: 999px;
+    padding: 14px 30px; cursor: pointer; box-shadow: 0 0 24px rgba(243,201,105,.45); transition: transform .15s ease, box-shadow .2s ease; }
+  .knopf:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(243,201,105,.7); }
+  .knopf:active { transform: scale(.97); }
+
+  footer { text-align: center; margin-top: 90px; font-family: "Cormorant Garamond", serif; font-size: 1.5rem; color: var(--gold-weich); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .moment { opacity: 1; transform: none; transition: none; }
+    .stern-gross, .runter { animation: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="himmel"></canvas>
+
+<main>
+  <header>
+    <div class="stern-gross">★</div>
+    <h1 id="anrede"></h1>
+    <p class="untertitel" id="untertitel"></p>
+    <a class="runter" href="#unsere-geschichte">scroll runter ↓</a>
+  </header>
+
+  <section id="unsere-geschichte">
+    <h2>Unsere Geschichte</h2>
+    <div class="zeitleiste" id="zeitleiste"></div>
+  </section>
+
+  <section class="gruende">
+    <h2>Warum ich dich liebe</h2>
+    <div class="grund-box" id="grund">Drück auf den Knopf …</div>
+    <button class="knopf" id="grund-knopf">Warum ich dich liebe</button>
+  </section>
+
+  <footer id="schluss"></footer>
+</main>
+
+<script src="inhalt.js"></script>
+<script>
+  // ---------- Texte einsetzen ----------
+  document.getElementById("anrede").textContent = INHALT.anrede;
+  document.getElementById("untertitel").textContent = INHALT.untertitel;
+  document.getElementById("schluss").textContent = INHALT.schluss;
+
+  // ---------- Zeitleiste aufbauen ----------
+  const leiste = document.getElementById("zeitleiste");
+  INHALT.zeitleiste.forEach(m => {
+    const el = document.createElement("article");
+    el.className = "moment";
+
+    const datum = document.createElement("div");
+    datum.className = "datum";
+    datum.textContent = m.datum;
+
+    const titel = document.createElement("h3");
+    titel.textContent = m.titel;
+
+    const karte = document.createElement("div");
+    karte.className = "karte";
+    if (m.foto) {
+      const img = document.createElement("img");
+      img.src = "fotos/" + m.foto;
+      img.alt = m.titel;
+      img.loading = "lazy";
+      karte.appendChild(img);
+    } else {
+      const ph = document.createElement("div");
+      ph.className = "platzhalter";
+      ph.textContent = "Hier kommt ein Foto hin";
+      karte.appendChild(ph);
+    }
+    const text = document.createElement("p");
+    text.textContent = m.text;
+    karte.appendChild(text);
+
+    el.append(datum, titel, karte);
+    leiste.appendChild(el);
+  });
+
+  // Einblenden beim Scrollen
+  const beobachter = new IntersectionObserver(eintraege => {
+    eintraege.forEach(e => { if (e.isIntersecting) { e.target.classList.add("sichtbar"); beobachter.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".moment").forEach(m => beobachter.observe(m));
+
+  // ---------- "Warum ich dich liebe" ----------
+  // Zeigt alle Gründe einmal in zufälliger Reihenfolge, bevor sich einer wiederholt.
+  const box = document.getElementById("grund");
+  let stapel = [];
+  let letzter = null;
+  function naechsterGrund() {
+    if (stapel.length === 0) {
+      stapel = [...INHALT.gruende].sort(() => Math.random() - 0.5);
+      if (stapel.length > 1 && stapel[0] === letzter) stapel.push(stapel.shift());
+    }
+    letzter = stapel.shift();
+    return letzter;
+  }
+  document.getElementById("grund-knopf").addEventListener("click", () => {
+    box.style.opacity = 0;
+    setTimeout(() => { box.textContent = naechsterGrund(); box.style.opacity = 1; }, 350);
+  });
+
+  // ---------- Sternenhimmel ----------
+  const cv = document.getElementById("himmel");
+  const ctx = cv.getContext("2d");
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let sterne = [];
+  function groesse() {
+    cv.width = innerWidth * devicePixelRatio;
+    cv.height = innerHeight * devicePixelRatio;
+    const anzahl = Math.floor((innerWidth * innerHeight) / 5000);
+    sterne = Array.from({ length: anzahl }, () => ({
+      x: Math.random() * cv.width,
+      y: Math.random() * cv.height,
+      r: (Math.random() * 1.2 + 0.3) * devicePixelRatio,
+      p: Math.random() * Math.PI * 2,
+      s: Math.random() * 0.02 + 0.005
+    }));
+  }
+  function malen() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (const st of sterne) {
+      st.p += st.s;
+      ctx.globalAlpha = 0.35 + Math.sin(st.p) * 0.35 + 0.3;
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+      ctx.fillStyle = "#fff8e6";
+      ctx.fill();
+    }
+    if (!ruhig) requestAnimationFrame(malen);
+  }
+  addEventListener("resize", groesse);
+  groesse();
+  malen();
+</script>
+</body>
+</html>
