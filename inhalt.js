@@ -78,6 +78,12 @@ const INHALT = {
       fotos: ["bmw-museum-2026-5er.jpg", "bmw-museum-2026.jpg", "bmw-museum-2026-m3.jpg", "bmw-museum-2026-507.jpg"]
     },
     {
+      datum: "19.06.2026",
+      titel: "Dein neuer PC",
+      text: "Dein neuer PC!!!!!!! c:",
+      foto: "neuer-pc-2026.jpg"
+    },
+    {
       datum: "21.10.2026",
       titel: "Prag",
       text: "Unser Prag Urlaub <3",
