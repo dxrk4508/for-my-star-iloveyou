@@ -33,7 +33,7 @@ const INHALT = {
       datum: "24.05.2026",
       titel: "BMW Museum München",
       text: "",
-      foto: "bmw-museum-2026.jpg"
+      fotos: ["bmw-museum-2026-5er.jpg", "bmw-museum-2026.jpg", "bmw-museum-2026-m3.jpg", "bmw-museum-2026-507.jpg"]
     },
     {
       datum: "24.12.2026",
