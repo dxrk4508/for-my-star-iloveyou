@@ -36,6 +36,12 @@ const INHALT = {
       foto: "zeichnung-2025.jpg"
     },
     {
+      datum: "29.09.2025",
+      titel: "Endlich zuhause",
+      text: "Der Tag, an dem ich endlich zuhause angekommen bin <3",
+      foto: "zuhause-2025.jpg"
+    },
+    {
       datum: "09.10.2025",
       titel: "Wien bei Nacht",
       text: "Nachts um 22:00 – wir beide am Rand von Wien",
