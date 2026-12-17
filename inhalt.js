@@ -42,6 +42,12 @@ const INHALT = {
       foto: "wien-nacht-2025.jpg"
     },
     {
+      datum: "10.10.2025",
+      titel: "Erstes Treffen",
+      text: "Unser erstes Treffen <3",
+      foto: "erstes-treffen-2025.jpg"
+    },
+    {
       datum: "31.10.2025",
       titel: "Halloween",
       text: "Halloween mit dir und Akani <3",
