@@ -100,11 +100,11 @@ const INHALT = {
 
   // Gründe für den Knopf – so viele du willst, je mehr, desto schöner.
   gruende: [
-    "Weil du lachst, wenn ich eigentlich gar nicht witzig war.",
-    "Weil sich jeder Tag mit dir ein bisschen leichter anfühlt.",
-    "Weil du mich so nimmst, wie ich bin.",
-    "Grund Nr. 4 – hier kommt dein eigener Text hin.",
-    "Grund Nr. 5 – hier kommt dein eigener Text hin."
+    "Ich liebe dich bis zum Mond und zurück!",
+    "Mein Ein und Alles",
+    "Mein Engel",
+    "Du bedeutest mir die Welt",
+    "I love you"
   ],
 
   // Ganz unten auf der Seite
