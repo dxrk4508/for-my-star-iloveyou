@@ -30,6 +30,12 @@ const INHALT = {
       foto: "halloween-2025.jpg"
     },
     {
+      datum: "24.12.2025",
+      titel: "Weihnachten",
+      text: "Unser erstes gemeinsames Weihnachten",
+      foto: "weihnachten-2025.jpg"
+    },
+    {
       datum: "24.05.2026",
       titel: "BMW Museum München",
       text: "",
