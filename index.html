@@ -230,6 +230,44 @@
       s: Math.random() * 0.02 + 0.005
     }));
   }
+  // ---------- Sternschnuppen (alle 3–7 Sekunden eine) ----------
+  const schnuppen = [];
+  function neueSchnuppe() {
+    const d = devicePixelRatio;
+    const winkel = (Math.PI / 180) * (25 + Math.random() * 20);      // flach nach unten
+    const nachRechts = Math.random() < 0.5;
+    const tempo = (9 + Math.random() * 6) * d;
+    schnuppen.push({
+      x: nachRechts ? Math.random() * cv.width * 0.6 : cv.width * (0.4 + Math.random() * 0.6),
+      y: Math.random() * cv.height * 0.45,
+      vx: Math.cos(winkel) * tempo * (nachRechts ? 1 : -1),
+      vy: Math.sin(winkel) * tempo,
+      laenge: (120 + Math.random() * 100) * d,
+      leben: 1
+    });
+    setTimeout(neueSchnuppe, 3000 + Math.random() * 4000);
+  }
+  function schnuppenMalen() {
+    for (let i = schnuppen.length - 1; i >= 0; i--) {
+      const s = schnuppen[i];
+      s.x += s.vx; s.y += s.vy; s.leben -= 0.012;
+      if (s.leben <= 0 || s.y > cv.height || s.x < -s.laenge || s.x > cv.width + s.laenge) { schnuppen.splice(i, 1); continue; }
+      const betrag = Math.hypot(s.vx, s.vy);
+      const ex = s.x - (s.vx / betrag) * s.laenge, ey = s.y - (s.vy / betrag) * s.laenge;
+      const verlauf = ctx.createLinearGradient(s.x, s.y, ex, ey);
+      verlauf.addColorStop(0, "rgba(255,248,230," + s.leben + ")");
+      verlauf.addColorStop(0.3, "rgba(243,201,105," + s.leben * 0.5 + ")");
+      verlauf.addColorStop(1, "rgba(243,201,105,0)");
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = verlauf;
+      ctx.lineWidth = 2 * devicePixelRatio;
+      ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255," + s.leben + ")";
+      ctx.beginPath(); ctx.arc(s.x, s.y, 1.8 * devicePixelRatio, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
   function malen() {
     ctx.clearRect(0, 0, cv.width, cv.height);
     for (const st of sterne) {
@@ -240,8 +278,10 @@
       ctx.fillStyle = "#fff8e6";
       ctx.fill();
     }
+    schnuppenMalen();
     if (!ruhig) requestAnimationFrame(malen);
   }
+  if (!ruhig) setTimeout(neueSchnuppe, 1500);
   addEventListener("resize", groesse);
   groesse();
   malen();
