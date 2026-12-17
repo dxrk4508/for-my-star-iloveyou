@@ -12,26 +12,26 @@ const INHALT = {
   zeitleiste: [
     {
       datum: "2022",
-      titel: "Wie alles angefangen hat",
-      text: "Wir haben uns kennengelernt – und ich hatte noch keine Ahnung, wie wichtig du mir mal werden würdest.",
+      titel: "Kennengelernt",
+      text: "",
       foto: ""
     },
     {
       datum: "04.07.2024",
-      titel: "Ab heute: wir",
-      text: "Der Tag, an dem aus dir und mir ein Wir geworden ist.",
+      titel: "Zusammengekommen",
+      text: "",
       foto: ""
     },
     {
       datum: "31.10.2025",
-      titel: "Unser Kürbis-Abend",
-      text: "Zwei Kürbisse, ein Teelicht pro Grinsen – und ein Hund, der sich eindeutig gefragt hat, was mit uns nicht stimmt. Ein ganz normaler Abend bei dir zuhause, und trotzdem einer meiner liebsten.",
+      titel: "Halloween",
+      text: "Halloween mit dir und Akani <3",
       foto: "halloween-2025.jpg"
     },
     {
       datum: "24.12.2026",
-      titel: "Heute",
-      text: "Unser Weihnachten. Und hoffentlich noch ganz viele danach.",
+      titel: "Weihnachten",
+      text: "",
       foto: ""
     }
   ],

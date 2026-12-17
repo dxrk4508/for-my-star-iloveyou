@@ -131,11 +131,14 @@
       ph.textContent = "Hier kommt ein Foto hin";
       karte.appendChild(ph);
     }
-    const text = document.createElement("p");
-    text.textContent = m.text;
-    karte.appendChild(text);
+    if (m.text) {
+      const text = document.createElement("p");
+      text.textContent = m.text;
+      karte.appendChild(text);
+    }
 
-    el.append(datum, titel, karte);
+    el.append(datum, titel);
+    if (m.foto || m.text) el.appendChild(karte);
     leiste.appendChild(el);
   });
 
