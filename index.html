@@ -50,7 +50,8 @@
   .datum { color: var(--gold); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
   .moment h3 { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 600; margin: 2px 0 12px; }
   .karte { background: var(--karte); border: 1px solid var(--rand); border-radius: 16px; overflow: hidden; backdrop-filter: blur(4px); }
-  .karte img { display: block; width: 100%; max-height: 420px; object-fit: cover; }
+  /* Fotos immer komplett zeigen – nichts abschneiden */
+  .karte img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; background: rgba(0,0,0,.25); }
   .platzhalter { height: 200px; display: flex; align-items: center; justify-content: center; color: var(--text-leise); font-size: .9rem;
     background: repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 12px, rgba(255,255,255,.06) 12px 24px); }
   .karte p { padding: 16px 18px 18px; }
