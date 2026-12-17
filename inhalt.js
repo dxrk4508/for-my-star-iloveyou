@@ -104,7 +104,17 @@ const INHALT = {
     "Mein Ein und Alles",
     "Mein Engel",
     "Du bedeutest mir die Welt",
-    "I love you"
+    "I love you",
+    "Weil ich bei dir einfach ich sein kann.",
+    "Weil du mich immer zum Lachen bringst.",
+    "Weil du so viel Liebe in kleine Dinge steckst.",
+    "Weil sich Zuhause seit dir anders anfühlt.",
+    "Weil du mit mir sogar zum Krampuslauf gehst.",
+    "Weil jeder Tag mit dir ein Abenteuer ist.",
+    "Weil du mein sicherer Ort bist.",
+    "Weil du immer für mich da bist.",
+    "Weil ich mit dir über alles reden kann.",
+    "Weil du einfach du bist."
   ],
 
   // Ganz unten auf der Seite
