@@ -8,7 +8,8 @@ const INHALT = {
   untertitel: "Eine kleine Seite, nur für dich.",
 
   // Eure Zeitleiste. Reihenfolge = Reihenfolge auf der Seite.
-  // foto: Dateiname im Ordner "fotos" (z. B. "kennenlernen.jpg") – oder "" lassen, dann erscheint ein Platzhalter.
+  // foto: ein Bild aus dem Ordner "fotos" (z. B. "kennenlernen.jpg") – oder "" für keins.
+  // Mehrere Bilder für einen Tag: fotos: ["bild1.jpg", "bild2.jpg", "bild3.jpg"]  (zum Durchwischen)
   zeitleiste: [
     {
       datum: "2022",

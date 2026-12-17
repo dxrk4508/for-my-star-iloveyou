@@ -56,6 +56,19 @@
     background: repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 12px, rgba(255,255,255,.06) 12px 24px); }
   .karte p { padding: 16px 18px 18px; }
 
+  /* Mehrere Fotos: zum Wischen, jedes Bild komplett sichtbar */
+  .galerie { position: relative; }
+  .spur { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .spur::-webkit-scrollbar { display: none; }
+  .spur img { flex: 0 0 100%; scroll-snap-align: center; }
+  .pfeil { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer;
+    background: rgba(11,16,38,.6); color: var(--gold-weich); font-size: 20px; line-height: 40px; }
+  .pfeil.links { left: 10px; } .pfeil.rechts { right: 10px; }
+  .pfeil[hidden] { display: none; }
+  .punkte { display: flex; justify-content: center; gap: 8px; padding: 12px 0 4px; }
+  .punkt { width: 8px; height: 8px; border-radius: 50%; background: var(--text-leise); opacity: .4; border: none; padding: 0; cursor: pointer; transition: opacity .2s, background .2s; }
+  .punkt.aktiv { opacity: 1; background: var(--gold); }
+
   /* ---------- Gründe ---------- */
   .gruende { text-align: center; margin-top: 30px; }
   .grund-box { min-height: 130px; display: flex; align-items: center; justify-content: center; padding: 24px; margin: 0 auto 28px; max-width: 560px;
@@ -120,17 +133,50 @@
 
     const karte = document.createElement("div");
     karte.className = "karte";
-    if (m.foto) {
+    // "foto" (ein Bild) oder "fotos" (Liste mit mehreren Bildern)
+    const bilder = m.fotos && m.fotos.length ? m.fotos : (m.foto ? [m.foto] : []);
+    const bildEl = name => {
       const img = document.createElement("img");
-      img.src = "fotos/" + m.foto;
+      img.src = "fotos/" + name;
       img.alt = m.titel;
       img.loading = "lazy";
-      karte.appendChild(img);
-    } else {
-      const ph = document.createElement("div");
-      ph.className = "platzhalter";
-      ph.textContent = "Hier kommt ein Foto hin";
-      karte.appendChild(ph);
+      return img;
+    };
+    if (bilder.length === 1) {
+      karte.appendChild(bildEl(bilder[0]));
+    } else if (bilder.length > 1) {
+      const galerie = document.createElement("div");
+      galerie.className = "galerie";
+      const spur = document.createElement("div");
+      spur.className = "spur";
+      bilder.forEach(b => spur.appendChild(bildEl(b)));
+      const links = document.createElement("button");
+      links.className = "pfeil links"; links.textContent = "‹"; links.setAttribute("aria-label", "Vorheriges Foto");
+      const rechts = document.createElement("button");
+      rechts.className = "pfeil rechts"; rechts.textContent = "›"; rechts.setAttribute("aria-label", "Nächstes Foto");
+      const punkte = document.createElement("div");
+      punkte.className = "punkte";
+      const punktEls = bilder.map((_, i) => {
+        const p = document.createElement("button");
+        p.className = "punkt"; p.setAttribute("aria-label", "Foto " + (i + 1));
+        p.addEventListener("click", () => gehe(i));
+        punkte.appendChild(p);
+        return p;
+      });
+      const index = () => Math.round(spur.scrollLeft / spur.clientWidth);
+      const gehe = i => spur.scrollTo({ left: i * spur.clientWidth, behavior: "smooth" });
+      const aktualisieren = () => {
+        const i = index();
+        punktEls.forEach((p, j) => p.classList.toggle("aktiv", j === i));
+        links.hidden = i === 0;
+        rechts.hidden = i === bilder.length - 1;
+      };
+      links.addEventListener("click", () => gehe(index() - 1));
+      rechts.addEventListener("click", () => gehe(index() + 1));
+      spur.addEventListener("scroll", aktualisieren, { passive: true });
+      galerie.append(spur, links, rechts);
+      karte.append(galerie, punkte);
+      requestAnimationFrame(aktualisieren);
     }
     if (m.text) {
       const text = document.createElement("p");
@@ -139,7 +185,7 @@
     }
 
     el.append(datum, titel);
-    if (m.foto || m.text) el.appendChild(karte);
+    if (bilder.length || m.text) el.appendChild(karte);
     leiste.appendChild(el);
   });
 
