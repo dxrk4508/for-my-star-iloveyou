@@ -30,6 +30,12 @@ const INHALT = {
       foto: "halloween-2025.jpg"
     },
     {
+      datum: "15.11.2025",
+      titel: "Krampuslauf",
+      text: "Unser erster Krampuslauf – es war so schön und irgendwie war ich geschockt",
+      foto: "krampuslauf-2025.jpg"
+    },
+    {
       datum: "24.12.2025",
       titel: "Weihnachten",
       text: "Unser erstes gemeinsames Weihnachten",
