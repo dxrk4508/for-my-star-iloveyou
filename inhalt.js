@@ -24,6 +24,12 @@ const INHALT = {
       foto: ""
     },
     {
+      datum: "18.12.2024",
+      titel: "Mein erstes Geschenk von dir",
+      text: "Mein allererstes Weihnachtsgeschenk von dir <3",
+      foto: "erstes-geschenk-2024.jpg"
+    },
+    {
       datum: "10.05.2025",
       titel: "Die Zeichnung",
       text: "Ich liebe diese Zeichnung – ICH BRAUCHE MEHR!!!!!",
